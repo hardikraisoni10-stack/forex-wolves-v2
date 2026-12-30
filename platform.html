@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forex Wolves | Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extras for this page only */
+    .flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:stretch; list-style:none; padding:0; }
+    .flow .step { border-style:dashed; }
+    .flow .arrow { align-self:center; font-size:1.8rem; color:var(--teal); }
+    .flow .arrow::after { content:"→"; }
+    .step h3 { margin-top:0; }
+    .tag { color:#ffd166; font-weight:700; }
+    @media (max-width:760px) {
+      .flow { grid-template-columns:1fr; }
+      .flow .arrow { justify-self:center; }
+      .flow .arrow::after { content:"↓"; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Forex Wolves / ParulProp</div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="rule-checker.html">Rule checker</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="risk-calculator.html">Risk calculator</a>
+      <a href="knowledge.html">Learn</a>
+      <a href="business-ideas.html">Business ideas</a>
+      <a href="platform.html" aria-current="page">Platform</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>A possible future platform connection</h1>
+    <p class="notice"><strong>Conceptual only.</strong> This student prototype is not connected to MT5, any broker or any live account.</p>
+
+    <h2>How it might work</h2>
+    <ol class="flow">
+      <li class="card step"><h3>Trader’s platform</h3><p>A trader would use a platform such as MT5.</p><span class="tag">Future idea</span></li>
+      <li class="arrow" aria-hidden="true"></li>
+      <li class="card step"><h3>Approved integration / backend</h3><p>It would securely pass permitted account and trade information to the firm’s systems.</p><span class="tag">Future idea</span></li>
+      <li class="arrow" aria-hidden="true"></li>
+      <li class="card step"><h3>Forex Wolves evaluation dashboard</h3><p>The firm’s evaluation service could check that information against its rules and show the results.</p><span class="tag">Future idea</span></li>
+    </ol>
+    <p>A connection like this could not be built without the necessary platform and server access, technical work and qualified review.</p>
+
+    <h2>Prototype and future work</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>What the prototype has</h3>
+        <ul>
+          <li>Sample pages</li>
+          <li>Proposed rule explanations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What is future work</h3>
+        <ul>
+          <li>Real integration</li>
+          <li>Secure backend</li>
+          <li>Platform access</li>
+          <li>Data handling</li>
+          <li>Any required reviews</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>Tech Expo 2027 student prototype.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

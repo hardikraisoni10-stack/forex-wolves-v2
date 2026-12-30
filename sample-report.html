@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forex Wolves | Sample report</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extras for this page only */
+    .status { border:2px solid var(--teal); border-left-width:10px; margin-bottom:14px; }
+    .status strong { display:block; font-size:1.5rem; color:var(--teal); }
+    .stats span { display:block; color:var(--muted); }
+    .stats strong { font-size:1.6rem; }
+    progress { width:100%; height:20px; accent-color:var(--teal); }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .actions a { padding:12px 18px; border:1px solid var(--teal); border-radius:8px; color:var(--text); text-decoration:none; font-weight:700; }
+    .actions a.main { background:var(--teal); color:var(--navy); }
+    .actions a:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Forex Wolves / ParulProp</div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="rule-checker.html">Rule checker</a>
+      <a href="sample-report.html" aria-current="page">Sample report</a>
+      <a href="risk-calculator.html">Risk calculator</a>
+      <a href="knowledge.html">Learn</a>
+      <a href="business-ideas.html">Business ideas</a>
+      <a href="platform.html">Platform</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Sample evaluation report</h1>
+    <p class="notice"><strong>Fictional example.</strong> The rules are proposed and not final. This report is not based on real trades or a connected trading platform.</p>
+
+    <section class="card status">
+      <span>Evaluation status (fictional)</span>
+      <strong>In progress — within rules</strong>
+      <p>Trader: Demo Trader</p>
+      <p>Equity of $105 is above both breach levels and below the $110 target.</p>
+    </section>
+
+    <section class="card">
+      <h2>Progress toward target</h2>
+      <label for="progress">50% of the way: $5 of the $10 gain needed</label>
+      <progress id="progress" value="50" max="100">50%</progress>
+    </section>
+
+    <h2>Account summary</h2>
+    <div class="cards stats">
+      <div class="card"><span>Account size</span><strong>$100</strong></div>
+      <div class="card"><span>Proposed fee</span><strong>$8</strong></div>
+      <div class="card"><span>Current balance (example)</span><strong>$105</strong></div>
+      <div class="card"><span>Current equity (example)</span><strong>$105</strong></div>
+    </div>
+
+    <h2>Proposed rule levels</h2>
+    <div class="cards stats">
+      <div class="card"><span>Target (10% profit)</span><strong>$110</strong></div>
+      <div class="card"><span>Daily hard breach (4% below start)</span><strong>$96</strong></div>
+      <div class="card"><span>Overall hard breach (8% below start)</span><strong>$92</strong></div>
+      <div class="card"><span>Stop-loss rule</span><strong>No breach</strong><span>None recorded in this example</span></div>
+    </div>
+
+    <div class="actions">
+      <a class="main" href="rule-checker.html">Try the rule checker</a>
+      <a href="challenge.html">Back to challenge</a>
+    </div>
+  </main>
+
+  <footer>Tech Expo 2027 student prototype.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

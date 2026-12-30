@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forex Wolves | Rule checker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extras for this page only */
+    h1 { margin-bottom:4px; }
+    .subtitle { margin-top:0; color:var(--muted); font-size:1.15rem; }
+    .panel { margin-top:20px; padding:24px; border-top:5px solid var(--teal); }
+    .panel h2 { margin-top:0; }
+    .fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+    .fields label { font-weight:600; }
+    select, input[type="number"] { display:block; width:100%; min-height:48px; margin-top:6px; padding:10px; font:inherit; border-radius:8px; border:1px solid var(--teal); background:var(--navy); color:var(--text); }
+    .check { display:flex; align-items:center; gap:10px; margin:18px 0; }
+    .check input { width:22px; height:22px; flex:none; }
+    button { min-height:48px; padding:10px 24px; font:inherit; font-weight:700; border:0; border-radius:8px; background:var(--teal); color:var(--navy); cursor:pointer; }
+    #error { color:#ffb4b4; font-weight:700; margin-bottom:0; }
+    .result { --status:var(--teal); margin:20px 0 14px; border:2px solid var(--status); border-left-width:10px; }
+    .result h2 { margin:0; color:var(--status); }
+    .result p { margin-bottom:0; }
+    .soft { --status:#ffd166; }
+    .daily { --status:#ff9f5a; }
+    .overall { --status:#ff6b7a; }
+    .target { --status:#7ee08a; }
+    .stats span { display:block; color:var(--muted); }
+    .stats strong { font-size:1.6rem; }
+    .summary { display:grid; grid-template-columns:minmax(140px, 1fr) 3fr; gap:20px; align-items:center; margin-top:20px; }
+    .summary span { display:block; color:var(--muted); }
+    .summary strong.big { font-size:2rem; color:var(--teal); }
+    progress { width:100%; height:18px; accent-color:var(--teal); }
+    .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; border:0; }
+    .presets legend { margin-bottom:8px; color:var(--muted); }
+    .presets button { background:transparent; color:var(--text); border:1px solid var(--line); }
+    button:hover { filter:brightness(1.15); border-color:var(--teal); }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    @media (max-width:600px) { .summary { grid-template-columns:1fr; gap:8px; } .presets button { flex:1 1 45%; } }
+    @media (max-width:600px) { .panel { padding:18px 14px; } button[type="submit"] { width:100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Forex Wolves / ParulProp</div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="rule-checker.html" aria-current="page">Rule checker</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="risk-calculator.html">Risk calculator</a>
+      <a href="knowledge.html">Learn</a>
+      <a href="business-ideas.html">Business ideas</a>
+      <a href="platform.html">Platform</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Rule checker</h1>
+    <p class="subtitle">See how example numbers compare with the proposed evaluation rules.</p>
+    <p class="notice"><strong>Proposed — not final.</strong> All values are fictional examples. This simplified checker is not connected to live accounts or trades.</p>
+
+    <section class="card summary" aria-label="Evaluation summary">
+      <div><span>Selected account size</span><strong class="big" id="chosen">$100</strong></div>
+      <div>
+        <label for="bar">Progress toward the 10% target (example)</label>
+        <progress id="bar" max="100" value="0"></progress>
+        <span id="barText">Check an example to see progress.</span>
+      </div>
+    </section>
+
+    <form id="checker" class="card panel" novalidate>
+      <h2>Check a demo account</h2>
+      <fieldset class="presets">
+        <legend>Fill in an example, then select Check example</legend>
+        <button type="button" data-percent="102">Within rules</button>
+        <button type="button" data-percent="102" data-missed="yes">Soft breach</button>
+        <button type="button" data-percent="96">Daily breach</button>
+        <button type="button" data-percent="92">Overall breach</button>
+        <button type="button" data-percent="110">Target reached</button>
+      </fieldset>
+      <div class="fields">
+        <label for="size">Starting account size (example)
+          <select id="size">
+            <option value="100">$100</option>
+            <option value="500">$500</option>
+            <option value="1000">$1,000</option>
+            <option value="5000">$5,000</option>
+            <option value="10000">$10,000</option>
+          </select>
+        </label>
+        <label for="equity">Current simulated equity in dollars (example)
+          <input id="equity" type="number" min="0.01" step="0.01">
+        </label>
+      </div>
+      <label class="check"><input id="missed" type="checkbox"> The five-minute stop-loss deadline was missed</label>
+      <button type="submit">Check example</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section id="output" aria-live="polite" hidden>
+      <div id="banner" class="card result">
+        <h2 id="result"></h2>
+        <p id="explanation"></p>
+      </div>
+      <div class="cards stats">
+        <div class="card"><span>Target balance</span><strong id="target"></strong></div>
+        <div class="card"><span>Daily hard-breach level</span><strong id="daily"></strong></div>
+        <div class="card"><span>Overall hard-breach level</span><strong id="overall"></strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Tech Expo 2027 student prototype.</footer>
+
+  <script>
+    const el = id => document.getElementById(id);
+    const money = n => "$" + n.toLocaleString("en-US");
+
+    // Clear an old result and progress bar
+    function clearResult() {
+      el("output").hidden = true;
+      el("chosen").textContent = money(Number(el("size").value));
+      el("bar").value = 0;
+      el("barText").textContent = "Check an example to see progress.";
+    }
+    el("checker").addEventListener("input", clearResult);
+    el("size").addEventListener("change", clearResult);
+
+    // Preset buttons only fill the inputs
+    document.querySelectorAll("[data-percent]").forEach(button => button.addEventListener("click", () => {
+      el("equity").value = Number(el("size").value) * Number(button.dataset.percent) / 100;
+      el("missed").checked = button.dataset.missed === "yes";
+      el("error").textContent = "";
+      clearResult();
+    }));
+
+    el("checker").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const size = Number(el("size").value);
+      const equity = Number(el("equity").value);
+      const missed = el("missed").checked;
+
+      if (el("equity").value === "" || !(equity > 0)) {
+        el("error").textContent = "Please enter an equity number greater than zero, for example 105.";
+        clearResult();
+        return;
+      }
+      el("error").textContent = "";
+
+      const target = size * 110 / 100;
+      const daily = size * 96 / 100;
+      const overall = size * 92 / 100;
+      let result, explanation, color;
+
+      if (equity <= overall) {
+        result = "Hard breach — overall limit";
+        explanation = "Equity is at or below 92% of the starting size. The daily level has been passed too.";
+        color = "overall";
+      } else if (equity <= daily) {
+        result = "Hard breach — daily limit";
+        explanation = "Equity is at or below 96% of the starting size, but still above the overall level.";
+        color = "daily";
+      } else if (missed) {
+        result = "Soft breach — target not confirmed";
+        explanation = "This is not an account failure. Profit from that trade does not count toward the target, but losses still count. This checker cannot confirm target progress without knowing that trade's profit.";
+        color = "soft";
+      } else if (equity >= target) {
+        result = "Target reached in this example";
+        explanation = "Equity is at or above 110% of the starting size.";
+        color = "target";
+      } else {
+        result = "Within rules";
+        explanation = "No breach level has been reached, and the target has not been reached.";
+        color = "within";
+      }
+
+      el("banner").className = "card result " + color;
+      el("result").textContent = result;
+      el("explanation").textContent = explanation;
+      el("target").textContent = money(target);
+      el("daily").textContent = money(daily);
+      el("overall").textContent = money(overall);
+      // Progress = gain so far divided by the gain needed, from 0 to 100
+      const percent = Math.max(0, Math.min(100, Math.round((equity - size) / (target - size) * 100)));
+      const blocked = color === "soft" || color === "daily" || color === "overall";
+      el("bar").value = blocked ? 0 : percent;
+      el("barText").textContent = color === "soft" ? "Target not confirmed."
+        : blocked ? "No progress shown: hard breach."
+        : percent + "% of the way to the target.";
+      el("output").hidden = false;
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

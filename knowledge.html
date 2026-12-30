@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forex Wolves | Learn</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extras for this page only */
+    .card h3 { margin-top:0; color:var(--teal); }
+    .soft { border-left:8px solid #ffd166; }
+    .hard { border-left:8px solid #ff6b7a; }
+    .stats span { display:block; color:var(--muted); }
+    .stats strong { font-size:1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Forex Wolves / ParulProp</div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="rule-checker.html">Rule checker</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="risk-calculator.html">Risk calculator</a>
+      <a href="knowledge.html" aria-current="page">Learn</a>
+      <a href="business-ideas.html">Business ideas</a>
+      <a href="platform.html">Platform</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Student learning</h1>
+    <p class="notice"><strong>Educational content in a student prototype.</strong> Rules are proposed and not final. No real trading or funding is offered. Nothing here is advice to buy or sell.</p>
+
+    <h2>Trading basics</h2>
+    <div class="cards">
+      <div class="card"><h3>Pip</h3><p>A small price movement in a currency pair. For many pairs it is 0.0001. For pairs priced in Japanese yen it is usually 0.01.</p></div>
+      <div class="card"><h3>Spread</h3><p>The difference between the buy price and the sell price. It is a cost of trading.</p></div>
+      <div class="card"><h3>Leverage</h3><p>Using a position larger than the cash you put in. It magnifies losses as well as gains.</p></div>
+      <div class="card"><h3>Margin</h3><p>Money set aside to support a leveraged position. It is not the most you can lose.</p></div>
+      <div class="card"><h3>Stop-loss</h3><p>An order meant to close a position at a chosen price to limit loss. When prices move quickly, it can close at a different, worse price.</p></div>
+      <div class="card"><h3>Drawdown</h3><p>A fall in account value from a starting point or a high point. Our proposed limits measure from the starting size.</p></div>
+    </div>
+
+    <h2>Proposed account limits</h2>
+    <div class="cards">
+      <div class="card"><h3>Daily loss limit</h3><p>A hard breach happens if equity reaches 4% below the starting account size.</p></div>
+      <div class="card"><h3>Overall loss limit</h3><p>A hard breach happens if equity reaches 8% below the starting account size.</p></div>
+    </div>
+    <p><em>Equity</em> is the balance plus or minus the profit or loss on open trades.</p>
+
+    <h2>Soft breach and hard breach</h2>
+    <div class="cards">
+      <div class="card soft"><h3>Soft breach</h3><p>The stop-loss was not added within five minutes. The account does not fail. Profit from that trade does not count toward the target, but losses still count.</p></div>
+      <div class="card hard"><h3>Hard breach</h3><p>Equity reaches the daily or overall loss level. The evaluation is breached.</p></div>
+    </div>
+
+    <h2>Fictional example: $100 demo account</h2>
+    <div class="cards stats">
+      <div class="card"><span>Target balance (10% above)</span><strong>$110</strong><span>$100 + $10</span></div>
+      <div class="card"><span>Daily breach level (4% below)</span><strong>$96</strong><span>$100 − $4</span></div>
+      <div class="card"><span>Overall breach level (8% below)</span><strong>$92</strong><span>$100 − $8</span></div>
+    </div>
+    <p>If equity in this example falls to $96, that is a hard breach of the daily limit. Because $96 is above $92, the daily level is reached first as equity falls.</p>
+    <p><a class="card" href="rule-checker.html" style="display:inline-block; color:var(--teal);">Try these numbers in the rule checker</a></p>
+  </main>
+
+  <footer>Tech Expo 2027 student prototype.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

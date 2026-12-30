@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forex Wolves | Risk calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extras for this page only */
+    label { display:block; font-weight:600; }
+    input { display:block; width:100%; min-height:48px; margin-top:6px; padding:10px; font:inherit; border-radius:8px; border:1px solid var(--teal); background:var(--navy); color:var(--text); }
+    .fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; align-items:end; }
+    button { min-height:48px; margin-top:18px; padding:10px 24px; font:inherit; font-weight:700; border:0; border-radius:8px; background:var(--teal); color:var(--navy); cursor:pointer; }
+    button:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    #error { color:#ffb4b4; font-weight:700; }
+    #output { margin-top:16px; }
+    .stats span { display:block; color:var(--muted); }
+    .stats strong { font-size:1.5rem; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Forex Wolves / ParulProp</div>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="challenge.html">Challenge</a>
+      <a href="rule-checker.html">Rule checker</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="risk-calculator.html" aria-current="page">Risk calculator</a>
+      <a href="knowledge.html">Learn</a>
+      <a href="business-ideas.html">Business ideas</a>
+      <a href="platform.html">Platform</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Risk calculator</h1>
+    <p class="notice"><strong>Educational estimate only — not a trade recommendation.</strong> No trades are placed, no broker is connected and no live prices are used. It does not change the challenge rules.</p>
+
+    <form id="calc" class="card" novalidate>
+      <div class="fields">
+        <label>Symbol name (for example EUR/USD) <input id="symbol" type="text" maxlength="20"></label>
+        <label>Account balance ($) <input id="balance" type="number" step="any"></label>
+        <label>Risk percentage (%) <input id="risk" type="number" step="any"></label>
+        <label>Entry price <input id="entry" type="number" step="any"></label>
+        <label>Stop-loss price <input id="stop" type="number" step="any"></label>
+        <label>Dollar value of a $1 price move, per unit <input id="value" type="number" step="any"></label>
+      </div>
+      <p>The dollar value depends on the instrument and its contract size. Check it with your platform or broker. A "unit" may be one coin, one ounce or one lot, depending on the contract.</p>
+      <button type="submit">Calculate</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section id="output" aria-live="polite" hidden>
+      <h2 id="heading"></h2>
+      <div class="cards stats">
+        <div class="card"><span>Risk amount</span><strong id="amount"></strong></div>
+        <div class="card"><span>Price distance</span><strong id="distance"></strong></div>
+        <div class="card"><span>Estimated position size</span><strong id="units"></strong></div>
+      </div>
+    </section>
+
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Risk amount</strong> = balance × risk percentage ÷ 100.</li>
+      <li><strong>Price distance</strong> = the gap between entry and stop-loss, ignoring any minus sign.</li>
+      <li><strong>Position size</strong> = risk amount ÷ (price distance × dollar value per unit). The answer uses the same unit as the dollar value you entered.</li>
+    </ul>
+
+    <h2>Fictional example</h2>
+    <p class="card">Symbol DEMO/USD, balance $1,000, risk 1%, entry 50, stop-loss 48, and each unit changes by $5 for a $1 price move. Risk is $10, distance is 2, and size is 10 ÷ (2 × 5) = <strong>1 unit</strong>.</p>
+    <p>Position sizing can differ across brokers and contract types, so always verify the contract value. Spread, fees, currency conversion and price gaps are not included.</p>
+  </main>
+
+  <footer>Tech Expo 2027 student prototype.</footer>
+
+  <script>
+    const el = id => document.getElementById(id);
+    const show = n => n.toLocaleString("en-US", { maximumSignificantDigits: 6 });
+
+    // Hide an old result when an input changes
+    el("calc").addEventListener("input", () => el("output").hidden = true);
+
+    el("calc").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const symbol = el("symbol").value.trim();
+      const balance = Number(el("balance").value);
+      const risk = Number(el("risk").value);
+      const entry = Number(el("entry").value);
+      const stop = Number(el("stop").value);
+      const value = Number(el("value").value);
+      let message = "";
+
+      if (symbol === "") {
+        message = "Please enter a symbol name.";
+      } else if (!(balance > 0 && risk > 0 && entry > 0 && stop > 0 && value > 0)) {
+        message = "Please fill in every number box with a value above zero.";
+      } else if (risk > 100) {
+        message = "Risk percentage cannot be more than 100.";
+      } else if (entry === stop) {
+        message = "Entry and stop-loss prices cannot be the same.";
+      }
+
+      el("error").textContent = message;
+      el("output").hidden = message !== "";
+      if (message) return;
+
+      const amount = balance * risk / 100;
+      const distance = Math.abs(entry - stop);
+      const units = amount / (distance * value);
+
+      el("heading").textContent = "Estimate for " + symbol.toUpperCase();
+      el("amount").textContent = "$" + amount.toFixed(2);
+      el("distance").textContent = show(distance);
+      el("units").textContent = show(units) + " units";
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
